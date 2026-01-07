@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 Trending Prompts | LogoPrompt AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS VARIABLES & RESET ===== */
+        :root {
+            /* Primary Colors */
+            --primary-blue: #4361ee;
+            --primary-purple: #7209b7;
+            --primary-teal: #2a9d8f;
+            --primary-gradient: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            --trending-gradient: linear-gradient(135deg, #ff6b6b, #ff9e6d);
+            
+            /* Neutral Colors */
+            --neutral-white: #ffffff;
+            --neutral-light: #f8f9fa;
+            --neutral-gray-100: #e9ecef;
+            --neutral-gray-200: #dee2e6;
+            --neutral-gray-300: #adb5bd;
+            --neutral-gray-400: #6c757d;
+            --neutral-gray-500: #495057;
+            --neutral-gray-600: #343a40;
+            --neutral-gray-700: #212529;
+            --neutral-black: #121212;
+            
+            /* Semantic Colors */
+            --background-primary: var(--neutral-white);
+            --background-secondary: var(--neutral-light);
+            --background-tertiary: var(--neutral-gray-100);
+            --text-primary: var(--neutral-black);
+            --text-secondary: var(--neutral-gray-500);
+            --text-tertiary: var(--neutral-gray-400);
+            --border-color: var(--neutral-gray-200);
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --shadow-color-hover: rgba(0, 0, 0, 0.12);
+            
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+            --space-3xl: 64px;
+            
+            /* Typography */
+            --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-family-heading: 'Poppins', var(--font-family-base);
+            --font-size-xs: 12px;
+            --font-size-sm: 14px;
+            --font-size-base: 16px;
+            --font-size-lg: 18px;
+            --font-size-xl: 20px;
+            --font-size-2xl: 24px;
+            --font-size-3xl: 28px;
+            --font-size-4xl: 32px;
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px var(--shadow-color);
+            --shadow-md: 0 4px 16px var(--shadow-color);
+            --shadow-lg: 0 8px 24px var(--shadow-color);
+            
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-base: 300ms ease;
+        }
+
+        /* Dark Mode */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background-primary: #121212;
+                --background-secondary: #1e1e1e;
+                --background-tertiary: #2d2d2d;
+                --text-primary: #ffffff;
+                --text-secondary: #b0b7c3;
+                --text-tertiary: #8a94a6;
+                --border-color: #3a3a3a;
+                --shadow-color: rgba(0, 0, 0, 0.3);
+                --shadow-color-hover: rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        /* ===== BASE RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--background-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background-color var(--transition-base), color var(--transition-base);
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--background-primary);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-md) var(--space-lg);
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all var(--transition-base);
+        }
+
+        .back-button:hover {
+            background: var(--background-tertiary);
+            transform: translateX(-2px);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--trending-gradient);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neutral-white);
+            font-size: var(--font-size-lg);
+        }
+
+        .logo-text {
+            font-family: var(--font-family-heading);
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo-text .ai {
+            color: #ff6b6b;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-base);
+        }
+
+        .theme-toggle:hover {
+            background: var(--background-tertiary);
+            transform: rotate(30deg);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            padding: var(--space-xl) 0 var(--space-3xl);
+        }
+
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            text-align: center;
+            padding: var(--space-2xl) 0;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.05) 0%, rgba(255, 158, 109, 0.05) 100%);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-2xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--trending-gradient);
+        }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-md);
+            font-size: var(--font-size-4xl);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+        }
+
+        .trending-icon {
+            background: var(--trending-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== FILTERS ===== */
+        .filters-section {
+            margin-bottom: var(--space-2xl);
+        }
+
+        .filters-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+
+        .filters-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+        }
+
+        .filters-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+        }
+
+        .prompt-count {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--background-secondary);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .prompt-count i {
+            color: #ff6b6b;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+
+        .filter-btn {
+            padding: var(--space-sm) var(--space-md);
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .filter-btn:hover {
+            background: var(--background-tertiary);
+            transform: translateY(-1px);
+        }
+
+        .filter-btn.active {
+            background: var(--trending-gradient);
+            color: var(--neutral-white);
+            border-color: transparent;
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--space-md) var(--space-md) var(--space-md) 44px;
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: var(--font-size-base);
+            transition: all var(--transition-base);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: var(--space-md);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+        }
+
+        /* ===== PROMPTS GRID ===== */
+        .prompts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .prompt-card {
+            background: var(--background-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .prompt-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: #ff6b6b;
+        }
+
+        .prompt-card.featured {
+            border: 2px solid #ff6b6b;
+        }
+
+        .prompt-header {
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.02) 0%, rgba(255, 158, 109, 0.02) 100%);
+            position: relative;
+        }
+
+        .prompt-badge {
+            position: absolute;
+            top: var(--space-lg);
+            right: var(--space-lg);
+            background: var(--trending-gradient);
+            color: var(--neutral-white);
+            padding: 4px 12px;
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .prompt-category {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+        }
+
+        .category-tag {
+            background: var(--background-tertiary);
+            padding: 4px 12px;
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-xs);
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .category-tag.trending {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 158, 109, 0.1) 100%);
+            color: #ff6b6b;
+        }
+
+        .prompt-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        .prompt-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            color: var(--text-tertiary);
+            font-size: var(--font-size-sm);
+        }
+
+        .prompt-meta i {
+            font-size: var(--font-size-xs);
+        }
+
+        .prompt-content {
+            padding: var(--space-lg);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prompt-text {
+            font-family: 'Courier New', monospace;
+            font-size: var(--font-size-sm);
+            line-height: 1.6;
+            color: var(--text-secondary);
+            background: var(--background-secondary);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: var(--space-lg);
+            flex-grow: 1;
+            overflow: hidden;
+            position: relative;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .prompt-text::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .prompt-text::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: var(--radius-sm);
+        }
+
+        .prompt-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+            padding: var(--space-sm);
+            background: var(--background-secondary);
+            border-radius: var(--radius-md);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: var(--font-size-lg);
+        }
+
+        .stat-label {
+            font-size: var(--font-size-xs);
+            color: var(--text-tertiary);
+            margin-top: 2px;
+        }
+
+        .prompt-actions {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: var(--space-md);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+
+        .copy-btn {
+            background: var(--primary-gradient);
+            color: var(--neutral-white);
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .copy-btn.copied {
+            background: var(--primary-teal);
+        }
+
+        .preview-btn {
+            background: var(--background-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .preview-btn:hover {
+            background: var(--background-tertiary);
+            transform: translateY(-2px);
+        }
+
+        /* ===== PAGINATION ===== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-2xl);
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--background-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+
+        .page-btn:hover {
+            background: var(--background-tertiary);
+            transform: translateY(-1px);
+        }
+
+        .page-btn.active {
+            background: var(--primary-gradient);
+            color: var(--neutral-white);
+            border-color: transparent;
+        }
+
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--background-tertiary);
+            border-top: 1px solid var(--border-color);
+            padding: var(--space-2xl) 0 var(--space-xl);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        .footer-content {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-xl);
+            margin: var(--space-lg) 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-link:hover {
+            color: var(--primary-blue);
+        }
+
+        .copyright {
+            font-size: var(--font-size-sm);
+            color: var(--text-tertiary);
+            margin-top: var(--space-lg);
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-teal);
+            color: var(--neutral-white);
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-lg);
+            z-index: 9999;
+            animation: slideIn 0.3s ease;
+            font-weight: 500;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .prompts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: var(--font-size-3xl);
+            }
+            
+            .filters-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+            
+            .prompt-stats {
+                grid-template-columns: 1fr;
+                gap: var(--space-md);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                padding: var(--space-sm) var(--space-md);
+            }
+            
+            .logo-text {
+                font-size: var(--font-size-lg);
+            }
+            
+            .page-header {
+                padding: var(--space-xl) var(--space-md);
+            }
+            
+            .prompt-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                Back
+            </a>
+            
+            <a href="#" class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div class="logo-text">
+                    Logo<span class="ai">Prompt</span> AI
+                </div>
+            </a>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-fire trending-icon"></i>
+                    Trending Prompts
+                </h1>
+                <p class="page-subtitle">
+                    Discover the most popular and effective logo prompts being used with Gemini AI right now. Updated daily.
+                </p>
+            </section>
+
+            <!-- Filters -->
+            <section class="filters-section">
+                <div class="filters-container">
+                    <div class="filters-header">
+                        <div>
+                            <h2 class="filters-title">Filter Prompts</h2>
+                            <div class="prompt-count">
+                                <i class="fas fa-fire"></i>
+                                <span id="promptCount">24 trending prompts</span>
+                            </div>
+                        </div>
+                        
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" 
+                                   class="search-input" 
+                                   placeholder="Search prompts..."
+                                   id="searchInput">
+                        </div>
+                    </div>
+                    
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="minimal">Minimal</button>
+                        <button class="filter-btn" data-filter="modern">Modern</button>
+                        <button class="filter-btn" data-filter="vintage">Vintage</button>
+                        <button class="filter-btn" data-filter="tech">Tech</button>
+                        <button class="filter-btn" data-filter="creative">Creative</button>
+                        <button class="filter-btn" data-filter="featured">🔥 Featured</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prompts Grid -->
+            <section class="prompts-grid" id="promptsGrid">
+                <!-- Prompt cards will be inserted here by JavaScript -->
+            </section>
+
+            <!-- Pagination -->
+            <section class="pagination">
+                <button class="page-btn prev-btn" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="index.html" class="footer-link">Home</a>
+                    <a href="#" class="footer-link">Simple Prompts</a>
+                    <a href="#" class="footer-link">How It Works</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </div>
+                <p class="copyright">
+                    © 2024 LogoPrompt AI. All rights reserved.<br>
+                    Made for Gemini AI users worldwide.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ===== DATA =====
+        const trendingPrompts = [
+            {
+                id: 1,
+                title: "Modern Tech Startup Logo",
+                category: "tech",
+                featured: true,
+                content: `Create a sleek, modern logo for a tech startup called "Nexus AI". Use geometric shapes with gradient from #4361ee to #7209b7. Incorporate subtle AI symbolism with circuit patterns. Clean sans-serif typography. Vector style, scalable design.`,
+                copies: 142,
+                successRate: 92,
+                popularity: 95,
+                createdAt: "2 hours ago"
+            },
+            {
+                id: 2,
+                title: "Minimal Coffee Shop Brand",
+                category: "minimal",
+                featured: false,
+                content: `Design a minimalist logo for "Brew & Bean" coffee shop. Simple icon combining coffee bean and steam. Earthy color palette: #8B4513, #D2691E, #228B22. Clean, handwritten-style typography. Warm and inviting aesthetic.`,
+                copies: 89,
+                successRate: 88,
+                popularity: 87,
+                createdAt: "5 hours ago"
+            },
+            {
+                id: 3,
+                title: "Vintage Bakery Emblem",
+                category: "vintage",
+                featured: true,
+                content: `Create a vintage-style logo for "Grandma's Oven" bakery. Retro typography with serif font. Illustration of rolling pin or wheat sheaf. Warm color scheme: #D4A76A, #8B4513, #FFD700. Distressed texture effect. Nostalgic feel.`,
+                copies: 76,
+                successRate: 85,
+                popularity: 82,
+                createdAt: "1 day ago"
+            },
+            {
+                id: 4,
+                title: "Creative Design Agency",
+                category: "creative",
+                featured: false,
+                content: `Design a creative logo for "Pixel & Paper" design agency. Abstract shape representing creativity and precision. Color palette: #FF6B6B, #4ECDC4, #45B7D1. Playful yet professional typography. Works in single color.`,
+                copies: 103,
+                successRate: 90,
+                popularity: 91,
+                createdAt: "1 day ago"
+            },
+            {
+                id: 5,
+                title: "Modern Fitness Brand",
+                category: "modern",
+                featured: true,
+                content: `Create a modern fitness logo for "Elevate Athletics". Dynamic, abstract symbol representing movement and growth. Color gradient: #FF9E6D to #FF6B6B. Bold, strong typography. Looks great on apparel and digital.`,
+                copies: 67,
+                successRate: 86,
+                popularity: 84,
+                createdAt: "2 days ago"
+            },
+            {
+                id: 6,
+                title: "Tech SaaS Platform",
+                category: "tech",
+                featured: false,
+                content: `Design a professional SaaS logo for "CloudSync". Abstract cloud and connection symbol. Color palette: #2A9D8F, #118AB2, #073B4C. Clean, modern sans-serif. Represents reliability and innovation.`,
+                copies: 94,
+                successRate: 93,
+                popularity: 89,
+                createdAt: "2 days ago"
+            },
+            {
+                id: 7,
+                title: "Minimal Fashion Brand",
+                category: "minimal",
+                featured: false,
+                content: `Create a minimalist luxury fashion logo. Single elegant line forming abstract clothing shape. Monochromatic: black and white only. Ultra-thin, sophisticated typography. Timeless and classy.`,
+                copies: 58,
+                successRate: 84,
+                popularity: 79,
+                createdAt: "3 days ago"
+            },
+            {
+                id: 8,
+                title: "Creative Studio Logo",
+                category: "creative",
+                featured: true,
+                content: `Design a creative logo for "Imagination Studio". Playful abstract shape with hidden meanings. Vibrant colors: #7209B7, #F72585, #4361EE. Custom hand-drawn typography. Represents creativity and innovation.`,
+                copies: 81,
+                successRate: 87,
+                popularity: 85,
+                createdAt: "3 days ago"
+            },
+            {
+                id: 9,
+                title: "Modern Restaurant Brand",
+                category: "modern",
+                featured: false,
+                content: `Create a modern restaurant logo for "Urban Kitchen". Abstract fork and knife design. Color palette: #2A9D8F, #E9C46A, #264653. Clean, contemporary typography. Sophisticated yet approachable.`,
+                copies: 72,
+                successRate: 89,
+                popularity: 83,
+                createdAt: "4 days ago"
+            },
+            {
+                id: 10,
+                title: "Tech Security Company",
+                category: "tech",
+                featured: false,
+                content: `Design a secure tech logo for "Shield Cyber". Shield icon with circuit pattern inside. Color scheme: #4361EE, #3A0CA3, #7209B7. Strong, trustworthy typography. Represents security and innovation.`,
+                copies: 63,
+                successRate: 91,
+                popularity: 86,
+                createdAt: "4 days ago"
+            },
+            {
+                id: 11,
+                title: "Vintage Book Store",
+                category: "vintage",
+                featured: true,
+                content: `Create a vintage bookstore logo for "Page Turner". Classic book stack illustration. Warm colors: #BC6C25, #DDA15E, #606C38. Traditional serif typography. Feels nostalgic and literary.`,
+                copies: 55,
+                successRate: 83,
+                popularity: 78,
+                createdAt: "5 days ago"
+            },
+            {
+                id: 12,
+                title: "Creative Music Studio",
+                category: "creative",
+                featured: false,
+                content: `Design a creative music studio logo. Abstract sound wave and musical note fusion. Vibrant gradient: #FF6B6B to #FF9E6D. Dynamic, flowing typography. Represents energy and creativity.`,
+                copies: 68,
+                successRate: 86,
+                popularity: 81,
+                createdAt: "5 days ago"
+            }
+        ];
+
+        // ===== DOM ELEMENTS =====
+        const promptsGrid = document.getElementById('promptsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const promptCount = document.getElementById('promptCount');
+        const themeToggle = document.getElementById('themeToggle');
+
+        // ===== RENDER FUNCTIONS =====
+        function renderPrompts(prompts) {
+            promptsGrid.innerHTML = '';
+            
+            prompts.forEach(prompt => {
+                const promptCard = document.createElement('div');
+                promptCard.className = `prompt-card ${prompt.featured ? 'featured' : ''}`;
+                promptCard.dataset.category = prompt.category;
+                promptCard.dataset.id = prompt.id;
+                
+                promptCard.innerHTML = `
+                    <div class="prompt-header">
+                        ${prompt.featured ? '<span class="prompt-badge">🔥 Featured</span>' : ''}
+                        <div class="prompt-category">
+                            <span class="category-tag ${prompt.category === 'tech' || prompt.category === 'trending' ? 'trending' : ''}">
+                                ${getCategoryLabel(prompt.category)}
+                            </span>
+                        </div>
+                        <h3 class="prompt-title">${prompt.title}</h3>
+                        <div class="prompt-meta">
+                            <span><i class="far fa-clock"></i> ${prompt.createdAt}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="prompt-content">
+                        <div class="prompt-text">${prompt.content}</div>
+                        
+                        <div class="prompt-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">${prompt.copies}</span>
+                                <span class="stat-label">Copies</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">${prompt.successRate}%</span>
+                                <span class="stat-label">Success</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">${prompt.popularity}</span>
+                                <span class="stat-label">Popularity</span>
+                            </div>
+                        </div>
+                        
+                        <div class="prompt-actions">
+                            <button class="action-btn copy-btn" data-id="${prompt.id}">
+                                <i class="fas fa-copy"></i>
+                                Copy Prompt
+                            </button>
+                            <button class="action-btn preview-btn" data-id="${prompt.id}">
+                                <i class="fas fa-eye"></i>
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                promptsGrid.appendChild(promptCard);
+            });
+            
+            updatePromptCount(prompts.length);
+        }
+
+        function getCategoryLabel(category) {
+            const labels = {
+                minimal: 'Minimal',
+                modern: 'Modern',
+                vintage: 'Vintage',
+                tech: 'Technology',
+                creative: 'Creative',
+                featured: 'Featured'
+            };
+            return labels[category] || category;
+        }
+
+        function updatePromptCount(count) {
+            promptCount.textContent = `${count} trending prompt${count !== 1 ? 's' : ''}`;
+        }
+
+        // ===== FILTER FUNCTIONS =====
+        function filterPrompts() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            
+            let filtered = trendingPrompts;
+            
+            // Apply search filter
+            if (searchTerm) {
+                filtered = filtered.filter(prompt => 
+                    prompt.title.toLowerCase().includes(searchTerm) ||
+                    prompt.content.toLowerCase().includes(searchTerm) ||
+                    prompt.category.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            // Apply category filter
+            if (activeFilter !== 'all') {
+                if (activeFilter === 'featured') {
+                    filtered = filtered.filter(prompt => prompt.featured);
+                } else {
+                    filtered = filtered.filter(prompt => prompt.category === activeFilter);
+                }
+            }
+            
+            // Sort by popularity
+            filtered.sort((a, b) => b.popularity - a.popularity);
+            
+            renderPrompts(filtered);
+        }
+
+        // ===== EVENT LISTENERS =====
+        // Filter buttons
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                filterPrompts();
+            });
+        });
+
+        // Search input
+        searchInput.addEventListener('input', filterPrompts);
+
+        // Copy button functionality
+        promptsGrid.addEventListener('click', (e) => {
+            if (e.target.classList.contains('copy-btn') || e.target.closest('.copy-btn')) {
+                const button = e.target.classList.contains('copy-btn') ? e.target : e.target.closest('.copy-btn');
+                const promptId = parseInt(button.dataset.id);
+                const prompt = trendingPrompts.find(p => p.id === promptId);
+                
+                if (prompt) {
+                    copyToClipboard(prompt.content);
+                    
+                    // Visual feedback
+                    button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    button.classList.add('copied');
+                    
+                    setTimeout(() => {
+                        button.innerHTML = '<i class="fas fa-copy"></i> Copy Prompt';
+                        button.classList.remove('copied');
+                    }, 2000);
+                }
+            }
+            
+            // Preview button
+            if (e.target.classList.contains('preview-btn') || e.target.closest('.preview-btn')) {
+                const button = e.target.classList.contains('preview-btn') ? e.target : e.target.closest('.preview-btn');
+                const promptId = parseInt(button.dataset.id);
+                const prompt = trendingPrompts.find(p => p.id === promptId);
+                
+                if (prompt) {
+                    showPreview(prompt);
+                }
+            }
+        });
+
+        // ===== UTILITY FUNCTIONS =====
+        async function copyToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast('Prompt copied to clipboard!');
+            } catch (err) {
+                console.error('Failed to copy:', err);
+                showToast('Failed to copy prompt', 'error');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            // Remove existing toast
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) existingToast.remove();
+            
+            // Create new toast
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            // Style based on type
+            if (type === 'error') {
+                toast.style.background = 'linear-gradient(135deg, #ff6b6b, #ff9e6d)';
+            }
+            
+            document.body.appendChild(toast);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        function showPreview(prompt) {
+            const previewModal = document.createElement('div');
+            previewModal.className = 'preview-modal';
+            previewModal.innerHTML = `
+                <div class="modal-overlay"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>${prompt.title}</h3>
+                        <button class="modal-close">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="prompt-preview">
+                            <pre>${prompt.content}</pre>
+                        </div>
+                        <div class="modal-stats">
+                            <div class="stat">
+                                <strong>Category:</strong> ${getCategoryLabel(prompt.category)}
+                            </div>
+                            <div class="stat">
+                                <strong>Copies:</strong> ${prompt.copies}
+                            </div>
+                            <div class="stat">
+                                <strong>Success Rate:</strong> ${prompt.successRate}%
+                            </div>
+                            <div class="stat">
+                                <strong>Popularity:</strong> ${prompt.popularity}/100
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn copy-full-btn">
+                            <i class="fas fa-copy"></i>
+                            Copy Full Prompt
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(previewModal);
+            
+            // Add modal styles
+            const style = document.createElement('style');
+            style.textContent = `
+                .preview-modal {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    z-index: 9999;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: var(--space-lg);
+                }
+                
+                .modal-overlay {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0, 0, 0, 0.5);
+                    backdrop-filter: blur(4px);
+                }
+                
+                .modal-content {
+                    position: relative;
+                    background: var(--background-primary);
+                    border-radius: var(--radius-lg);
+                    max-width: 600px;
+                    width: 100%;
+                    max-height: 80vh;
+                    overflow: hidden;
+                    display: flex;
+                    flex-direction: column;
+                    box-shadow: var(--shadow-xl);
+                    border: 1px solid var(--border-color);
+                }
+                
+                .modal-header {
+                    padding: var(--space-lg);
+                    border-bottom: 1px solid var(--border-color);
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+                
+                .modal-header h3 {
+                    margin: 0;
+                    font-size: var(--font-size-lg);
+                }
+                
+                .modal-close {
+                    background: none;
+                    border: none;
+                    color: var(--text-secondary);
+                    cursor: pointer;
+                    padding: var(--space-sm);
+                    border-radius: var(--radius-sm);
+                    transition: all var(--transition-fast);
+                }
+                
+                .modal-close:hover {
+                    background: var(--background-secondary);
+                    color: var(--text-primary);
+                }
+                
+                .modal-body {
+                    padding: var(--space-lg);
+                    overflow-y: auto;
+                    flex: 1;
+                }
+                
+                .prompt-preview pre {
+                    font-family: 'Courier New', monospace;
+                    font-size: var(--font-size-sm);
+                    line-height: 1.6;
+                    color: var(--text-secondary);
+                    background: var(--background-secondary);
+                    padding: var(--space-lg);
+                    border-radius: var(--radius-md);
+                    border: 1px solid var(--border-color);
+                    white-space: pre-wrap;
+                    margin: 0;
+                }
+                
+                .modal-stats {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: var(--space-md);
+                    margin-top: var(--space-lg);
+                    padding: var(--space-md);
+                    background: var(--background-secondary);
+                    border-radius: var(--radius-md);
+                }
+                
+                .modal-footer {
+                    padding: var(--space-lg);
+                    border-top: 1px solid var(--border-color);
+                    display: flex;
+                    justify-content: center;
+                }
+                
+                .copy-full-btn {
+                    background: var(--primary-gradient);
+                    color: var(--neutral-white);
+                    border: none;
+                    padding: var(--space-md) var(--space-xl);
+                    border-radius: var(--radius-md);
+                    font-weight: 500;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: var(--space-sm);
+                    transition: all var(--transition-base);
+                }
+                
+                .copy-full-btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: var(--shadow-md);
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Close modal
+            previewModal.querySelector('.modal-close').addEventListener('click', () => {
+                document.body.removeChild(previewModal);
+                document.head.removeChild(style);
+            });
+            
+            // Close on overlay click
+            previewModal.querySelector('.modal-overlay').addEventListener('click', () => {
+                document.body.removeChild(previewModal);
+                document.head.removeChild(style);
+            });
+            
+            // Copy full prompt
+            previewModal.querySelector('.copy-full-btn').addEventListener('click', () => {
+                copyToClipboard(prompt.content);
+                document.body.removeChild(previewModal);
+                document.head.removeChild(style);
+            });
+            
+            // Close on Escape key
+            const closeModal = () => {
+                document.body.removeChild(previewModal);
+                document.head.removeChild(style);
+                document.removeEventListener('keydown', handleEscape);
+            };
+            
+            const handleEscape = (e) => {
+                if (e.key === 'Escape') closeModal();
+            };
+            
+            document.addEventListener('keydown', handleEscape);
+        }
+
+        // ===== THEME TOGGLE =====
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            
+            if (isDark) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Check saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-theme');
+            themeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+        }
+
+        // ===== PAGINATION =====
+        const pageButtons = document.querySelectorAll('.page-btn:not(.prev-btn):not(.next-btn)');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        
+        let currentPage = 1;
+        
+        pageButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                currentPage = parseInt(button.textContent);
+                updatePagination();
+            });
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                updatePagination();
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < 3) {
+                currentPage++;
+                updatePagination();
+            }
+        });
+        
+        function updatePagination() {
+            // Update active button
+            pageButtons.forEach(button => {
+                button.classList.toggle('active', parseInt(button.textContent) === currentPage);
+            });
+            
+            // Update prev/next button states
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === 3;
+            
+            // Simulate page change
+            // In a real app, this would fetch new data
+            showToast(`Loading page ${currentPage}...`, 'info');
+        }
+
+        // ===== INITIAL RENDER =====
+        renderPrompts(trendingPrompts);
+
+        // ===== LOADING ANIMATION =====
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.3s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

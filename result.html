@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Simple Logo Prompts | LogoPrompt AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS RESET & VARIABLES ===== */
+        :root {
+            --primary-blue: #4361ee;
+            --primary-purple: #7209b7;
+            --primary-teal: #2a9d8f;
+            --simple-gradient: linear-gradient(135deg, #4361ee, #2a9d8f);
+            
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --border-gray: #e9ecef;
+            --text-dark: #1a1a1a;
+            --text-gray: #666666;
+            --text-light: #888888;
+            
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.12);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            
+            --space-xs: 8px;
+            --space-sm: 12px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-xxl: 48px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-gray);
+            padding: var(--space-md) 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-md);
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-sm) var(--space-md);
+            background-color: var(--light-gray);
+            border: 1px solid var(--border-gray);
+            border-radius: var(--radius-md);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .back-button:hover {
+            background-color: #f1f3f5;
+            transform: translateX(-2px);
+        }
+
+        .page-title {
+            flex: 1;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .page-title i {
+            color: var(--primary-blue);
+            margin-right: var(--space-xs);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            padding: var(--space-xl) 0 var(--space-xxl);
+        }
+
+        /* ===== PAGE HERO ===== */
+        .page-hero {
+            text-align: center;
+            margin-bottom: var(--space-xxl);
+            padding: var(--space-xl) 0;
+        }
+
+        .hero-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--space-lg);
+            background: var(--simple-gradient);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 32px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            background: var(--simple-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--text-gray);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* ===== SIMPLE TIPS ===== */
+        .simple-tips {
+            background-color: var(--light-gray);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xxl);
+        }
+
+        .tips-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: var(--space-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-dark);
+        }
+
+        .tips-title i {
+            color: var(--primary-teal);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+        }
+
+        .tip-number {
+            width: 28px;
+            height: 28px;
+            background: var(--simple-gradient);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .tip-content h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .tip-content p {
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        /* ===== PROMPTS SECTION ===== */
+        .prompts-section {
+            margin-bottom: var(--space-xxl);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-xl);
+            flex-wrap: wrap;
+            gap: var(--space-md);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .prompts-count {
+            padding: var(--space-xs) var(--space-sm);
+            background-color: var(--light-gray);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .prompts-count i {
+            color: var(--primary-blue);
+            margin-right: 4px;
+        }
+
+        /* ===== PROMPT CARDS ===== */
+        .prompts-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+
+        .prompt-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .prompt-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-blue);
+        }
+
+        .prompt-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .prompt-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .prompt-badge {
+            padding: 4px 12px;
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary-blue);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .prompt-content {
+            background-color: var(--light-gray);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .prompt-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+        }
+
+        .prompt-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .meta-item i {
+            font-size: 12px;
+        }
+
+        .prompt-actions {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .action-button {
+            padding: var(--space-sm) var(--space-md);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            transition: all 0.2s ease;
+        }
+
+        .copy-button {
+            background: var(--simple-gradient);
+            color: var(--white);
+        }
+
+        .copy-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
+        }
+
+        .copy-button.copied {
+            background: var(--primary-teal);
+        }
+
+        .favorite-button {
+            background-color: var(--light-gray);
+            color: var(--text-gray);
+            border: 1px solid var(--border-gray);
+        }
+
+        .favorite-button:hover {
+            background-color: #f1f3f5;
+            color: #ff6b6b;
+        }
+
+        .favorite-button.favorited {
+            background-color: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+            border-color: rgba(255, 107, 107, 0.2);
+        }
+
+        /* ===== SIMPLE EXAMPLES ===== */
+        .examples-section {
+            margin-bottom: var(--space-xxl);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .example-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-teal);
+        }
+
+        .example-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto var(--space-md);
+            background-color: rgba(42, 157, 143, 0.1);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-teal);
+            font-size: 20px;
+        }
+
+        .example-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+            color: var(--text-dark);
+        }
+
+        .example-description {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: var(--space-md);
+        }
+
+        .example-prompt {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--text-light);
+            background-color: var(--light-gray);
+            padding: var(--space-sm);
+            border-radius: var(--radius-sm);
+            margin-top: var(--space-sm);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background-color: var(--light-gray);
+            border-top: 1px solid var(--border-gray);
+            padding: var(--space-xl) 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-purple);
+            text-decoration: underline;
+        }
+
+        /* ===== TOAST NOTIFICATION ===== */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--simple-gradient);
+            color: var(--white);
+            padding: var(--space-md) var(--space-lg);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            box-shadow: var(--shadow-hover);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            max-width: 320px;
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, #ff6b6b, #ff9e6d);
+        }
+
+        .toast i {
+            font-size: 18px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .hero-icon {
+                width: 64px;
+                height: 64px;
+                font-size: 24px;
+            }
+            
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .prompt-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .prompt-actions {
+                width: 100%;
+            }
+            
+            .action-button {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 var(--space-sm);
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: var(--space-sm);
+            }
+            
+            .back-button {
+                align-self: flex-start;
+            }
+            
+            .page-title {
+                font-size: 18px;
+            }
+            
+            .hero-title {
+                font-size: 24px;
+            }
+            
+            .simple-tips {
+                padding: var(--space-lg);
+            }
+            
+            .prompt-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-sm);
+            }
+            
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Home
+                </a>
+                <div class="page-title">
+                    <i class="fas fa-star"></i>
+                    Simple Logo Prompts
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Hero -->
+            <section class="page-hero">
+                <div class="hero-icon">
+                    <i class="fas fa-sparkles"></i>
+                </div>
+                <h1 class="hero-title">Simple Logo Prompts</h1>
+                <p class="hero-subtitle">
+                    Easy-to-use prompts for clean, minimal logos. Perfect for beginners and quick projects.
+                </p>
+            </section>
+
+            <!-- Simple Tips -->
+            <section class="simple-tips">
+                <h2 class="tips-title">
+                    <i class="fas fa-lightbulb"></i>
+                    Tips for Simple Logos
+                </h2>
+                <div class="tips-grid">
+                    <div class="tip-item">
+                        <div class="tip-number">1</div>
+                        <div class="tip-content">
+                            <h4>Keep it Clean</h4>
+                            <p>Use minimal elements and clean lines for better results.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-number">2</div>
+                        <div class="tip-content">
+                            <h4>Limited Colors</h4>
+                            <p>Stick to 1-2 colors for a simple, professional look.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-number">3</div>
+                        <div class="tip-content">
+                            <h4>Clear Typography</h4>
+                            <p>Use readable fonts and avoid decorative styles.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-number">4</div>
+                        <div class="tip-content">
+                            <h4>Simple Shapes</h4>
+                            <p>Basic geometric shapes work best for AI generation.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prompts Section -->
+            <section class="prompts-section">
+                <div class="section-header">
+                    <h2 class="section-title">Ready-to-Use Prompts</h2>
+                    <div class="prompts-count">
+                        <i class="fas fa-copy"></i>
+                        <span id="promptCount">12 prompts available</span>
+                    </div>
+                </div>
+
+                <div class="prompts-list" id="promptsList">
+                    <!-- Prompt cards will be inserted here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Simple Examples -->
+            <section class="examples-section">
+                <h2 class="section-title" style="margin-bottom: var(--space-lg);">Quick Examples</h2>
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <div class="example-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3 class="example-title">Local Business</h3>
+                        <p class="example-description">Clean logo for small businesses</p>
+                        <div class="example-prompt">Simple store logo with name</div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h3 class="example-title">Tech Startup</h3>
+                        <p class="example-description">Modern tech company logo</p>
+                        <div class="example-prompt">Minimal tech logo design</div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="example-title">Creative Studio</h3>
+                        <p class="example-description">Artistic yet simple design</p>
+                        <div class="example-prompt">Creative studio minimal mark</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">
+                    Made with <i class="fas fa-heart" style="color: #ff6b6b;"></i> for Gemini AI users
+                </p>
+                <p class="footer-text">
+                    Need help? <a href="#" class="footer-link">Contact support</a>
+                </p>
+                <p class="footer-text" style="font-size: 13px; color: var(--text-light); margin-top: var(--space-lg);">
+                    © 2024 LogoPrompt AI. Simple logo prompts for everyone.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ===== DATA =====
+        const simplePrompts = [
+            {
+                id: 1,
+                title: "Minimal Business Logo",
+                badge: "Beginner",
+                content: `Create a simple, clean logo for a business called "Urban Coffee". Use a coffee cup icon with minimal details. Single color: dark brown. Clean sans-serif font.`,
+                copies: 156,
+                successRate: 94,
+                isFavorite: false
+            },
+            {
+                id: 2,
+                title: "Simple Tech Company",
+                badge: "Easy",
+                content: `Design a minimal logo for a tech company named "Nexa". Use a simple geometric shape (circle or square) with a subtle tech element. Blue color only. Modern sans-serif type.`,
+                copies: 128,
+                successRate: 92,
+                isFavorite: true
+            },
+            {
+                id: 3,
+                title: "Clean Restaurant Logo",
+                badge: "Beginner",
+                content: `Create a clean logo for a restaurant called "Fresh Bites". Use a simple fork and knife icon. Green color. Easy-to-read font. No gradients or shadows.`,
+                copies: 89,
+                successRate: 90,
+                isFavorite: false
+            },
+            {
+                id: 4,
+                title: "Modern Fitness Brand",
+                badge: "Easy",
+                content: `Design a simple fitness logo for "Active Life". Use a minimalist human figure or dumbbell icon. Single color: orange or red. Bold, clean typography.`,
+                copies: 112,
+                successRate: 91,
+                isFavorite: false
+            },
+            {
+                id: 5,
+                title: "Simple Book Store",
+                badge: "Beginner",
+                content: `Create a minimal logo for a bookstore named "Page Turner". Use a simple book icon. Blue or brown color. Classic, readable font style.`,
+                copies: 76,
+                successRate: 93,
+                isFavorite: true
+            },
+            {
+                id: 6,
+                title: "Clean Design Studio",
+                badge: "Easy",
+                content: `Design a simple logo for a design studio called "Pixel Craft". Use basic shapes (square, circle, triangle). Black and white only. Clean sans-serif font.`,
+                copies: 103,
+                successRate: 95,
+                isFavorite: false
+            },
+            {
+                id: 7,
+                title: "Minimal Flower Shop",
+                badge: "Beginner",
+                content: `Create a simple flower shop logo for "Bloom". Use a single flower icon with minimal petals. Pink or green color. Elegant, simple font.`,
+                copies: 67,
+                successRate: 89,
+                isFavorite: false
+            },
+            {
+                id: 8,
+                title: "Simple Consulting Firm",
+                badge: "Easy",
+                content: `Design a professional logo for a consulting firm named "Insight Partners". Use a simple lightbulb or arrow icon. Dark blue color. Professional sans-serif font.`,
+                copies: 94,
+                successRate: 96,
+                isFavorite: false
+            },
+            {
+                id: 9,
+                title: "Clean Yoga Studio",
+                badge: "Beginner",
+                content: `Create a simple yoga studio logo for "Peaceful Flow". Use a minimalist lotus flower or person in yoga pose. Purple or teal color. Soft, clean font.`,
+                copies: 81,
+                successRate: 88,
+                isFavorite: true
+            },
+            {
+                id: 10,
+                title: "Simple Real Estate",
+                badge: "Easy",
+                content: `Design a clean real estate logo for "Home Finders". Use a simple house icon with a roof. Blue or green color. Trustworthy, clear font style.`,
+                copies: 115,
+                successRate: 93,
+                isFavorite: false
+            },
+            {
+                id: 11,
+                title: "Minimal Pet Store",
+                badge: "Beginner",
+                content: `Create a simple pet store logo for "Paw Friends". Use a minimalist paw print or pet silhouette. Brown or orange color. Friendly, rounded font.`,
+                copies: 72,
+                successRate: 90,
+                isFavorite: false
+            },
+            {
+                id: 12,
+                title: "Clean Photography",
+                badge: "Easy",
+                content: `Design a simple photography logo for "Capture Moments". Use a minimalist camera or aperture icon. Black and white. Clean, modern typography.`,
+                copies: 98,
+                successRate: 94,
+                isFavorite: false
+            }
+        ];
+
+        // ===== DOM ELEMENTS =====
+        const promptsList = document.getElementById('promptsList');
+        const promptCount = document.getElementById('promptCount');
+
+        // ===== RENDER FUNCTIONS =====
+        function renderPrompts() {
+            promptsList.innerHTML = '';
+            
+            simplePrompts.forEach(prompt => {
+                const promptCard = document.createElement('div');
+                promptCard.className = 'prompt-card';
+                promptCard.dataset.id = prompt.id;
+                
+                promptCard.innerHTML = `
+                    <div class="prompt-header">
+                        <h3 class="prompt-title">${prompt.title}</h3>
+                        <span class="prompt-badge">${prompt.badge}</span>
+                    </div>
+                    
+                    <div class="prompt-content">${prompt.content}</div>
+                    
+                    <div class="prompt-footer">
+                        <div class="prompt-meta">
+                            <span class="meta-item">
+                                <i class="far fa-copy"></i>
+                                ${prompt.copies} copies
+                            </span>
+                            <span class="meta-item">
+                                <i class="fas fa-chart-line"></i>
+                                ${prompt.successRate}% success
+                            </span>
+                        </div>
+                        
+                        <div class="prompt-actions">
+                            <button class="action-button copy-button" data-id="${prompt.id}">
+                                <i class="fas fa-copy"></i>
+                                Copy
+                            </button>
+                            <button class="action-button favorite-button ${prompt.isFavorite ? 'favorited' : ''}" data-id="${prompt.id}">
+                                <i class="fas fa-heart"></i>
+                                Favorite
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                promptsList.appendChild(promptCard);
+            });
+            
+            updatePromptCount();
+        }
+
+        function updatePromptCount() {
+            const favoriteCount = simplePrompts.filter(p => p.isFavorite).length;
+            promptCount.textContent = `${simplePrompts.length} prompts (${favoriteCount} favorited)`;
+        }
+
+        // ===== EVENT HANDLERS =====
+        function handleCopy(event) {
+            const button = event.target.closest('.copy-button');
+            if (!button) return;
+            
+            const promptId = parseInt(button.dataset.id);
+            const prompt = simplePrompts.find(p => p.id === promptId);
+            
+            if (prompt) {
+                copyToClipboard(prompt.content);
+                
+                // Visual feedback
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            }
+        }
+
+        function handleFavorite(event) {
+            const button = event.target.closest('.favorite-button');
+            if (!button) return;
+            
+            const promptId = parseInt(button.dataset.id);
+            const promptIndex = simplePrompts.findIndex(p => p.id === promptId);
+            
+            if (promptIndex !== -1) {
+                simplePrompts[promptIndex].isFavorite = !simplePrompts[promptIndex].isFavorite;
+                
+                // Update UI
+                if (simplePrompts[promptIndex].isFavorite) {
+                    button.classList.add('favorited');
+                    button.innerHTML = '<i class="fas fa-heart"></i> Favorited';
+                    showToast('Added to favorites!');
+                } else {
+                    button.classList.remove('favorited');
+                    button.innerHTML = '<i class="fas fa-heart"></i> Favorite';
+                    showToast('Removed from favorites');
+                }
+                
+                updatePromptCount();
+            }
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        async function copyToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast('Prompt copied to clipboard!');
+            } catch (err) {
+                console.error('Failed to copy:', err);
+                showToast('Failed to copy prompt', 'error');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            // Remove existing toast
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) existingToast.remove();
+            
+            // Create new toast
+            const toast = document.createElement('div');
+            toast.className = `toast ${type === 'error' ? 'error' : ''}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // ===== EVENT LISTENERS =====
+        promptsList.addEventListener('click', (e) => {
+            handleCopy(e);
+            handleFavorite(e);
+        });
+
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPrompts();
+            
+            // Add slide-in animation for cards
+            const cards = document.querySelectorAll('.prompt-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+            
+            // Add example card interactions
+            const exampleCards = document.querySelectorAll('.example-card');
+            exampleCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const promptText = card.querySelector('.example-prompt').textContent;
+                    showToast(`Use: "${promptText}" in your prompt`, 'info');
+                });
+            });
+        });
+
+        // ===== KEYBOARD SHORTCUTS =====
+        document.addEventListener('keydown', (e) => {
+            // Copy first prompt with Ctrl+1
+            if (e.ctrlKey && e.key === '1') {
+                e.preventDefault();
+                if (simplePrompts.length > 0) {
+                    copyToClipboard(simplePrompts[0].content);
+                }
+            }
+            
+            // Escape to go back
+            if (e.key === 'Escape') {
+                window.history.back();
+            }
+        });
+
+        // ===== FAVORITES PERSISTENCE =====
+        // Load favorites from localStorage
+        const savedFavorites = localStorage.getItem('simplePromptFavorites');
+        if (savedFavorites) {
+            const favoriteIds = JSON.parse(savedFavorites);
+            simplePrompts.forEach(prompt => {
+                if (favoriteIds.includes(prompt.id)) {
+                    prompt.isFavorite = true;
+                }
+            });
+        }
+
+        // Save favorites to localStorage
+        function saveFavorites() {
+            const favoriteIds = simplePrompts
+                .filter(p => p.isFavorite)
+                .map(p => p.id);
+            localStorage.setItem('simplePromptFavorites', JSON.stringify(favoriteIds));
+        }
+
+        // Update saveFavorites call in handleFavorite function
+        const originalHandleFavorite = handleFavorite;
+        handleFavorite = function(event) {
+            originalHandleFavorite.call(this, event);
+            saveFavorites();
+        };
+
+        // ===== SEARCH FUNCTIONALITY (simple) =====
+        const searchInput = document.createElement('input');
+        searchInput.type = 'text';
+        searchInput.placeholder = 'Search simple prompts...';
+        searchInput.style.cssText = `
+            width: 100%;
+            padding: var(--space-sm) var(--space-md);
+            margin-bottom: var(--space-lg);
+            border: 1px solid var(--border-gray);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            background-color: var(--white);
+            color: var(--text-dark);
+        `;
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.prompt-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('.prompt-title').textContent.toLowerCase();
+                const content = card.querySelector('.prompt-content').textContent.toLowerCase();
+                const isVisible = title.includes(searchTerm) || content.includes(searchTerm);
+                card.style.display = isVisible ? 'block' : 'none';
+            });
+        });
+
+        // Insert search input after section header
+        const sectionHeader = document.querySelector('.section-header');
+        sectionHeader.parentNode.insertBefore(searchInput, sectionHeader.nextSibling);
+    </script>
+</body>
+</html>
